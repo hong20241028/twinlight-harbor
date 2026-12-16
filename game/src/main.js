@@ -26,7 +26,7 @@ const els = {
 const state = {
   levelIndex: 0, built: null, found: new Set(), score: 0, mistakes: 0,
   hints: 3, combo: 0, startedAt: 0, elapsedBefore: 0, timer: null,
-  playing: false, totalFound: 0,
+  playing: false, totalFound: 0, unlocked: 0, best: Number(localStorage.getItem('twinlight-best')||0),
   cursor: { side: 'left', x: VIEW_W / 2, y: VIEW_H / 2, visible: false },
 };
 
@@ -44,10 +44,20 @@ function updateHud() {
   els.hintCount.textContent = String(state.hints);
   els.hintBtn.disabled = state.hints <= 0 || !state.playing;
   els.levelName.textContent = `Level ${state.levelIndex + 1} · ${state.built.level.name}`;
-  els.progress.innerHTML = LEVELS.map((_, i) =>
-    `<span class="dot${i < state.levelIndex ? ' done' : i === state.levelIndex ? ' now' : ''}">${i < state.levelIndex ? '✓' : i + 1}</span>`).join('');
+  els.progress.innerHTML = LEVELS.map((lv, i) =>
+    `<button type="button" title="${lv.name}" data-level="${i}" class="dot${i < state.levelIndex ? ' done' : i === state.levelIndex ? ' now' : ''}${i > state.unlocked ? ' locked' : ''}">${i < state.levelIndex ? '✓' : i + 1}</button>`).join('');
+  els.progress.querySelectorAll('.dot').forEach((b) => b.onclick = () => {
+    const i = Number(b.dataset.level);
+    if (i <= state.unlocked && i !== state.levelIndex) { els.overlay.hidden = true; loadLevel(i); }
+  });
   els.pips.innerHTML = state.built.diffs.map((d) =>
     `<span class="pip${state.found.has(d.id) ? ' found' : ''}"></span>`).join('');
+  const fill = document.getElementById('combo-fill');
+  if (fill) fill.style.width = `${Math.min(100, state.combo * 18)}%`;
+  const cl = document.getElementById('combo-label');
+  if (cl) cl.textContent = state.combo > 1 ? `×${state.combo} streak!` : '';
+  const best = document.getElementById('best');
+  if (best) best.textContent = state.best ? `Best ${state.best}` : '';
 }
 
 function marker(side, diff, cls = 'marker') {
@@ -100,6 +110,11 @@ function guess(side, x, y) {
     const gain = 100 + (state.combo - 1) * 25;
     state.score += gain;
     marker('left', hit); marker('right', hit);
+    for (const host of [els.left, els.right]) {
+      const f = document.createElement('div'); f.className = 'float-score'; f.textContent = `+${gain}`;
+      f.style.left = `${(hit.x / VIEW_W) * 100}%`; f.style.top = `${(hit.y / VIEW_H) * 100}%`;
+      host.appendChild(f); setTimeout(() => f.remove(), 1050);
+    }
     sound.found(state.combo);
     const left = state.built.diffs.length - state.found.size;
     say(left === 0 ? `That was the last one — ${hit.label}!` :
@@ -165,8 +180,20 @@ function showOverlay({ art, title, text, stats = [], primary, secondary = null, 
   els.ovPrimary.focus();
 }
 
+function confetti() {
+  const cols = ['#ef476f','#ffd166','#06d6a0','#118ab2','#9d4edd'];
+  for (let i = 0; i < 70; i++) {
+    const c = document.createElement('div'); c.className = 'confetti';
+    c.style.left = `${Math.random() * 100}vw`; c.style.background = cols[i % cols.length];
+    c.style.animationDuration = `${1.6 + Math.random() * 1.6}s`;
+    c.style.animationDelay = `${Math.random() * 0.4}s`;
+    document.body.appendChild(c); setTimeout(() => c.remove(), 3600);
+  }
+}
 function levelClear() {
   pauseClock();
+  confetti();
+  state.unlocked = Math.max(state.unlocked, Math.min(LEVELS.length - 1, state.levelIndex + 1));
   const bonus = Math.max(0, 300 - Math.floor(elapsed()) * 2);
   state.score += bonus;
   const last = state.levelIndex === LEVELS.length - 1;
@@ -185,11 +212,12 @@ function levelClear() {
 }
 
 function victory(bonus = 0) {
-  sound.win();
+  sound.win(); confetti();
+  if (state.score > state.best) { state.best = state.score; localStorage.setItem('twinlight-best', String(state.best)); }
   showOverlay({
     art: '🏆',
     title: 'Harbor Master!',
-    text: `All ten twin scenes solved — ${state.totalFound} differences spotted.` +
+    text: `All ${LEVELS.length} twin scenes solved — ${state.totalFound} differences spotted.` +
       (bonus ? `<br>Final time bonus +${bonus}.` : ''),
     stats: [[state.score, 'Final score'], [fmtTime(elapsed()), 'Total time'], [state.mistakes, 'Mistakes']],
     primary: 'Play again',
@@ -204,10 +232,11 @@ function titleScreen() {
     art: '🌅',
     title: 'Twinlight Harbor',
     text: 'Two harbor scenes, side by side, almost identical.<br>' +
-      'Click either picture where they differ — <b>10 levels</b>, ' +
-      'growing from 5 differences to 9. Wrong clicks cost points, ' +
+      `Click either picture where they differ — <b>${LEVELS.length} levels</b>, ` +
+      'growing from 5 differences to 10, with market stalls, a fisher, ' +
+      'a harbor dog and a very suspicious cat. Wrong clicks cost points, ' +
       'combos earn more, and each level gives you 3 hints.',
-    stats: [['10', 'Levels'], ['69', 'Differences'], ['3', 'Hints / level']],
+    stats: [[LEVELS.length, 'Levels'], [LEVELS.reduce((a,l)=>a+l.diffs,0), 'Differences'], ['3', 'Hints / level']],
     primary: '▶ Start spotting',
     onPrimary: () => loadLevel(0, false),
   });
@@ -289,16 +318,16 @@ function stageShot(name) {
   if (name === 'end') {
     loadLevel(LEVELS.length - 1, false);
     for (const d of [...state.built.diffs]) { state.found.add(d.id); marker('left', d); marker('right', d); }
-    state.score = 8450; state.mistakes = 4; state.totalFound = 69;
+    state.score = 8450; state.mistakes = 4; state.totalFound = LEVELS.reduce((a,l)=>a+l.diffs,0); state.unlocked = LEVELS.length-1;
     state.elapsedBefore = 612; pauseClock();
     els.time.textContent = fmtTime(elapsed());
     victory(0);
     return;
   }
-  const levelIndex = name === 'play2' ? 6 : 0; // Lantern Festival / Dawn Pier
+  const levelIndex = name === 'play2' ? 11 : 0; // Aurora Harbor / Dawn Pier
   loadLevel(levelIndex, false);
   // Play honestly forward: mark the first few differences through guess().
-  const picks = state.built.diffs.slice(0, name === 'play2' ? 4 : 3);
+  const picks = state.built.diffs.slice(0, name === 'play2' ? 5 : 3); if (name==='play2') state.unlocked = 11;
   for (const d of picks) guess('left', d.x, d.y);
   state.elapsedBefore = name === 'play2' ? 148 : 54;
   state.startedAt = Date.now();

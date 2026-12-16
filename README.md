@@ -17,10 +17,12 @@ Two harbor scenes side by side — near-identical twins. Click either picture
 where it differs from its twin. Found differences ring in coral on **both**
 pictures at once, and the big **Remaining** counter ticks down.
 
-- **10 levels, 69 differences** (5 → 9 per level): Dawn Pier, Market Morning,
+- **12 levels, 90 differences** (5 → 10 per level): Dawn Pier, Market Morning,
   Garden Quay, Noon Regatta, Bakery Lane, Golden Hour, Lantern Festival,
-  Observatory Dusk, Moonlit Marina, Twinlight Finale. Each level re-lights
-  the same little harbor town from dawn to a festival night.
+  Observatory Dusk, Moonlit Marina, Twinlight Finale, Coral Carnival and
+  Aurora Harbor. Each level re-lights the same little harbor town from dawn
+  to a festival night, with snow-capped mountains, a market stall, a fisher,
+  a harbor dog, a seagull, crates, a bobbing buoy and a distant sailboat.
 - **All art is original SVG drawn in code** (`game/src/scenes.js`): houses,
   a lighthouse, a clock tower, trees, lamps, sailboats, a harbor cat,
   balloons, a kite, bunting. No external images, fonts, libraries or sounds.
@@ -32,7 +34,9 @@ pictures at once, and the big **Remaining** counter ticks down.
   the twins differ in exactly the listed spots and nowhere else.
 - **Scoring:** +100 per find, combo bonus for consecutive finds, −40 per
   wrong click, −60 per hint (3 hints per level), time bonus per level,
-  star rating on the level-clear card, victory card after level 10.
+  star rating on the level-clear card, victory card after level 12, combo meter,
+floating score popups, confetti celebrations, clickable unlocked levels
+  and a saved best score.
 - **Controls:** mouse click on either picture; or keyboard only — arrows /
   WASD move the ring (it crosses between pictures), Enter marks, H hint,
   R restart level, M mute. Timer, mistakes, level progress dots and
@@ -73,15 +77,15 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 | `game/src/main.js` | Game flow, input (mouse + keyboard), HUD, overlays, screenshot staging. |
 | `game/src/audio.js` | Synthesized sound effects. |
 | `game/src/style.css` | All styling. |
-| `screenshots/` | 4 real renders (headless Chrome, 1440×900): mid-level with 3 markers and 2 remaining, Lantern Festival with 4 markers and 4 remaining, title card, victory card. Each under the kit's 256 KiB cap. First by name is the cover. |
+| `screenshots/` | 4 real renders (headless Chrome, 1280×800): mid-level with markers, Aurora Harbor finale with markers, title card, victory card. Each under the kit's 256 KiB cap. First by name is the cover. |
 | `shots.json` | The screenshot scenes, in the kit's format. |
 | `serve.ts` | Tiny static server from the kit starter, for local play. |
 | `LICENSE` | MIT. |
 
 ## Verified before hand-off
 
-- Headless-Chrome playthrough of **all 10 levels**: clicked every difference
-  (69 total), each level's Remaining counter reached 0, level-clear cards
+- Headless-Chrome playthrough of **all 12 levels**: clicked every difference
+  (90 total), each level's Remaining counter reached 0, level-clear cards
   appeared, level 10 ended on the victory card, "Play again" reset to level 1.
 - Wrong click increments Mistakes and does not change Remaining; hint button
   decrements hints 3 → 2 and rings a remaining difference.

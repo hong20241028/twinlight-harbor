@@ -28,8 +28,10 @@ export const LEVELS = [
   { name: 'Golden Hour',      diffs: 7, seed: 606, sky: ['#ffb4a2', '#ffe5d9'], hill: '#8a6d8f', sea: ['#e5989b', '#6d6875'], sun: '#ff7b54', night: false, bunting: true },
   { name: 'Lantern Festival', diffs: 8, seed: 707, sky: ['#5e548e', '#9f86c0'], hill: '#43365e', sea: ['#5e60ce', '#3a0ca3'], sun: '#f1fa8c', night: true,  bunting: true },
   { name: 'Observatory Dusk', diffs: 8, seed: 808, sky: ['#355070', '#b56576'], hill: '#2c3e50', sea: ['#457b9d', '#1d3557'], sun: '#eaac8b', night: true,  bunting: false },
-  { name: 'Moonlit Marina',   diffs: 8, seed: 909, sky: ['#14213d', '#355070'], hill: '#1b263b', sea: ['#415a77', '#14213d'], sun: '#f4f1de', night: true,  bunting: false },
+  { name: 'Moonlit Marina',   diffs: 9, seed: 909, sky: ['#14213d', '#355070'], hill: '#1b263b', sea: ['#415a77', '#14213d'], sun: '#f4f1de', night: true,  bunting: false },
   { name: 'Twinlight Finale', diffs: 9, seed: 1111, sky: ['#3a0ca3', '#f72585'], hill: '#2b2d5c', sea: ['#7209b7', '#3a0ca3'], sun: '#ffd60a', night: true, bunting: true },
+  { name: 'Coral Carnival',   diffs: 10, seed: 1212, sky: ['#ff9e7d', '#ffe3ec'], hill: '#7d5a80', sea: ['#ff8fab', '#4361ee'], sun: '#ffcf56', night: false, bunting: true },
+  { name: 'Aurora Harbor',    diffs: 10, seed: 1313, sky: ['#0b132b', '#1c7c6e'], hill: '#14213d', sea: ['#1d7874', '#0b132b'], sun: '#f4f1de', night: true,  bunting: true },
 ];
 
 const ROOFS = ['#e76f51', '#2a9d8f', '#e9c46a', '#457b9d', '#9d4edd', '#ef476f'];
@@ -116,6 +118,9 @@ function house(x, baseY, w, h, i, night) {
       ${h > 105 ? win(x + 12, baseY - 62, 2) + win(x + w - 29, baseY - 62, 3) : ''}
       <rect x="${x + w / 2 - 13}" y="${baseY - 46}" width="26" height="46" rx="12" fill="${doorC}"/>
       <circle cx="${x + w / 2 + 7}" cy="${baseY - 23}" r="3" fill="#ffd166"/>
+      <rect x="${x + w - 16}" y="${baseY - h}" width="16" height="${h}" fill="rgba(0,0,0,.08)"/>
+      <path d="M${x + w / 2} ${baseY - h - 42} L${x + w + 9} ${baseY - h + 4} L${x + w / 2} ${baseY - h + 4} Z" fill="rgba(0,0,0,.13)"/>
+      ${[x+12, x+w-29].map((wx)=>`<rect x="${wx-9}" y="${baseY-h+20}" width="7" height="21" rx="2" fill="${roofC}"/><rect x="${wx+19}" y="${baseY-h+20}" width="7" height="21" rx="2" fill="${roofC}"/><rect x="${wx-2}" y="${baseY-h+43}" width="21" height="7" rx="3" fill="#7f5539"/><circle cx="${wx+3}" cy="${baseY-h+42}" r="4" fill="#ef476f"/><circle cx="${wx+12}" cy="${baseY-h+40}" r="4" fill="#ffd166"/>`).join('')}
       <rect x="${x + 6}" y="${baseY - 8}" width="${w - 12}" height="8" rx="3" fill="rgba(0,0,0,.13)"/>`;
   };
 }
@@ -155,13 +160,14 @@ function boat(x, y, s, i) {
     const sailC = v && kind === 0 ? alt(SAILS, i) : sail;
     const flag = v && kind === 1 ? '' :
       `<path d="M${x} ${y - 118 * s} l${26 * s} ${7 * s} l${-26 * s} ${8 * s} Z" fill="#ef476f"/>`;
-    return `<g>
+    return `<g class="bob">
       <ellipse cx="${x}" cy="${y + 26 * s}" rx="${74 * s}" ry="${9 * s}" fill="rgba(255,255,255,.35)"/>
       <line x1="${x}" y1="${y - 118 * s}" x2="${x}" y2="${y + 6 * s}" stroke="#7f5539" stroke-width="${5 * s}"/>
       <path d="M${x + 4 * s} ${y - 112 * s} L${x + 4 * s} ${y - 8 * s} L${x + 56 * s} ${y - 8 * s} Z" fill="${sailC}" stroke="rgba(0,0,0,.15)" stroke-width="2"/>
       <path d="M${x - 4 * s} ${y - 100 * s} L${x - 4 * s} ${y - 8 * s} L${x - 44 * s} ${y - 8 * s} Z" fill="#fff7e6" stroke="rgba(0,0,0,.15)" stroke-width="2"/>${flag}
       <path d="M${x - 66 * s} ${y} L${x + 66 * s} ${y} L${x + 46 * s} ${y + 26 * s} L${x - 46 * s} ${y + 26 * s} Z" fill="${i % 2 ? '#e76f51' : '#457b9d'}" stroke="rgba(0,0,0,.18)" stroke-width="2" stroke-linejoin="round"/>
-      <circle cx="${x - 30 * s}" cy="${y + 12 * s}" r="${6 * s}" fill="#fff7e6"/><circle cx="${x}" cy="${y + 13 * s}" r="${6 * s}" fill="#fff7e6"/><circle cx="${x + 30 * s}" cy="${y + 12 * s}" r="${6 * s}" fill="#fff7e6"/></g>`;
+      <circle cx="${x - 30 * s}" cy="${y + 12 * s}" r="${6 * s}" fill="#fff7e6"/><circle cx="${x}" cy="${y + 13 * s}" r="${6 * s}" fill="#fff7e6"/><circle cx="${x + 30 * s}" cy="${y + 12 * s}" r="${6 * s}" fill="#fff7e6"/>
+      <path d="M${x - 40 * s} ${y + 40 * s} q40 ${10 * s} 80 0" stroke="rgba(255,255,255,.5)" stroke-width="${4 * s}" fill="none" stroke-linecap="round"/></g>`;
   };
 }
 
@@ -240,6 +246,96 @@ function clockTower(x, baseY) {
   };
 }
 
+
+function stall(x, baseY, i) {
+  const awn = ['#ef476f', '#2a9d8f', '#f4a261'][i % 3];
+  return (v) => {
+    const awnC = v ? alt(['#ef476f', '#2a9d8f', '#f4a261', '#4361ee'], i) : awn;
+    const goods = v === 2 ? '' : [0,1,2,3].map((n) =>
+      `<circle cx="${x - 27 + n * 18}" cy="${baseY - 34}" r="8" fill="${['#ffd166','#ef6f6c','#95d5b2','#f78c6b'][n]}"/>`).join('');
+    return `<rect x="${x - 42}" y="${baseY - 26}" width="84" height="26" rx="4" fill="#9c6644"/>
+      <rect x="${x - 42}" y="${baseY - 30}" width="84" height="8" rx="3" fill="#7f5539"/>${goods}
+      <line x1="${x - 38}" y1="${baseY - 26}" x2="${x - 38}" y2="${baseY - 74}" stroke="#7f5539" stroke-width="5"/>
+      <line x1="${x + 38}" y1="${baseY - 26}" x2="${x + 38}" y2="${baseY - 74}" stroke="#7f5539" stroke-width="5"/>
+      <path d="M${x - 52} ${baseY - 74} L${x + 52} ${baseY - 74} L${x + 40} ${baseY - 98} L${x - 40} ${baseY - 98} Z" fill="${awnC}"/>
+      ${[-36,-12,12,36].map((o) => `<path d="M${x + o - 8} ${baseY - 74} l8 -20 l8 20 Z" fill="rgba(255,255,255,.75)"/>`).join('')}
+      <circle cx="${x}" cy="${baseY - 106}" r="6" fill="#ffd166"/>`;
+  };
+}
+
+function fisher(x, y) {
+  return (v) => {
+    const hat = v ? '#4361ee' : '#ffd166';
+    const fish = v === 2 ? '' : `<path d="M${x + 52} ${y - 46} q12 -8 22 0 q-10 9 -22 0Z" fill="#8ecae6"/><path d="M${x + 74} ${y - 46} l9 -7 v14Z" fill="#8ecae6"/>`;
+    return `<line x1="${x + 8}" y1="${y - 52}" x2="${x + 62}" y2="${y - 92}" stroke="#7f5539" stroke-width="4" stroke-linecap="round"/>
+      <path d="M${x + 62} ${y - 92} Q${x + 66} ${y - 62} ${x + 58} ${y - 48}" stroke="rgba(38,70,83,.6)" stroke-width="2" fill="none"/>${fish}
+      <circle cx="${x}" cy="${y - 66}" r="13" fill="#f2c29b"/>
+      <path d="M${x - 18} ${y - 74} Q${x} ${y - 92} ${x + 18} ${y - 74} L${x + 22} ${y - 70} L${x - 22} ${y - 70} Z" fill="${hat}"/>
+      <path d="M${x - 13} ${y - 54} h26 l5 34 h-36Z" fill="#2a9d8f"/>
+      <path d="M${x + 10} ${y - 48} L${x + 26} ${y - 34}" stroke="#f2c29b" stroke-width="8" stroke-linecap="round"/>
+      <rect x="${x - 14}" y="${y - 20}" width="11" height="20" fill="#264653"/><rect x="${x + 4}" y="${y - 20}" width="11" height="20" fill="#264653"/>
+      <ellipse cx="${x - 30}" cy="${y - 8}" rx="15" ry="11" fill="#e76f51"/><path d="M${x - 45} ${y - 10} Q${x - 30} ${y - 28} ${x - 15} ${y - 10}" stroke="#7f5539" stroke-width="3" fill="none"/>`;
+  };
+}
+
+function dog(x, y) {
+  return (v) => {
+    const fur = v ? '#8d6e63' : '#fff7e6';
+    const spot = v ? '' : `<circle cx="${x + 4}" cy="${y - 22}" r="9" fill="#e76f51"/>`;
+    return `<path d="M${x + 26} ${y - 26} Q${x + 44} ${y - 44} ${x + 40} ${y - 56}" stroke="${fur}" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <ellipse cx="${x}" cy="${y - 20}" rx="27" ry="16" fill="${fur}"/>${spot}
+      <circle cx="${x - 28}" cy="${y - 36}" r="14" fill="${fur}"/>
+      <ellipse cx="${x - 36}" cy="${y - 44}" rx="6" ry="12" fill="#e76f51" transform="rotate(18 ${x - 36} ${y - 44})"/>
+      <circle cx="${x - 32}" cy="${y - 38}" r="2.6" fill="#264653"/><circle cx="${x - 41}" cy="${y - 32}" r="3.4" fill="#264653"/>
+      <rect x="${x - 20}" y="${y - 12}" width="8" height="12" rx="4" fill="${fur}"/><rect x="${x + 12}" y="${y - 12}" width="8" height="12" rx="4" fill="${fur}"/>
+      <path d="M${x - 24} ${y - 26} h14" stroke="#ef476f" stroke-width="5" stroke-linecap="round"/>`;
+  };
+}
+
+function buoy(x, y) {
+  return (v) => {
+    const c = v ? '#2a9d8f' : '#e63946';
+    const dx = v === 2 ? 34 : 0;
+    return `<g class="bob"><ellipse cx="${x + dx}" cy="${y + 16}" rx="34" ry="7" fill="rgba(255,255,255,.4)"/>
+      <path d="M${x + dx - 20} ${y + 12} L${x + dx - 10} ${y - 22} L${x + dx + 10} ${y - 22} L${x + dx + 20} ${y + 12} Z" fill="${c}"/>
+      <rect x="${x + dx - 15}" y="${y - 8}" width="30" height="10" fill="#fff7e6"/>
+      <circle cx="${x + dx}" cy="${y - 30}" r="8" fill="#ffd166" stroke="#264653" stroke-width="2.5"/></g>`;
+  };
+}
+
+function farBoat(x, y, s) {
+  return (v) => {
+    if (v === 2) return '';
+    const sailC = v ? '#ffd166' : '#ffffff';
+    return `<g opacity=".92"><path d="M${x} ${y - 54 * s} L${x} ${y} L${x + 34 * s} ${y} Z" fill="${sailC}"/>
+      <path d="M${x - 3 * s} ${y - 44 * s} L${x - 3 * s} ${y} L${x - 26 * s} ${y} Z" fill="#ffe5ec"/>
+      <path d="M${x - 34 * s} ${y + 3 * s} h74 l-12 ${13 * s} h-50Z" fill="#264653"/></g>`;
+  };
+}
+
+function gull(x, y) {
+  return (v) => {
+    const dx = v ? 30 : 0;
+    return `<g transform="translate(${dx} 0)"><ellipse cx="${x}" cy="${y}" rx="17" ry="11" fill="#ffffff"/>
+      <path d="M${x - 12} ${y - 2} Q${x + 2} ${y - 14} ${x + 16} ${y - 3} Q${x + 2} ${y + 3} ${x - 12} ${y - 2}" fill="#ced4da"/>
+      <circle cx="${x + 16}" cy="${y - 9}" r="8" fill="#ffffff"/>
+      <path d="M${x + 23} ${y - 9} l13 3 l-13 5Z" fill="#fb8500"/>
+      <circle cx="${x + 18}" cy="${y - 11}" r="2" fill="#264653"/>
+      <line x1="${x - 3}" y1="${y + 10}" x2="${x - 3}" y2="${y + 20}" stroke="#fb8500" stroke-width="3"/>
+      <line x1="${x + 6}" y1="${y + 10}" x2="${x + 6}" y2="${y + 20}" stroke="#fb8500" stroke-width="3"/></g>`;
+  };
+}
+
+function crates(x, y) {
+  return (v) => {
+    const top = v ? '' : `<rect x="${x - 16}" y="${y - 58}" width="34" height="30" rx="4" fill="#c08552" stroke="#7f5539" stroke-width="3"/><path d="M${x - 16} ${y - 58} l34 30 M${x + 18} ${y - 58} l-34 30" stroke="#7f5539" stroke-width="2.5"/>`;
+    return `<rect x="${x - 38}" y="${y - 30}" width="38" height="30" rx="4" fill="#d9a05b" stroke="#7f5539" stroke-width="3"/>
+      <path d="M${x - 38} ${y - 30} l38 30 M${x} ${y - 30} l-38 30" stroke="#7f5539" stroke-width="2.5"/>
+      <path d="M${x + 12} ${y} v-34 q16 -7 32 0 v34Z" fill="#9c6644"/><ellipse cx="${x + 28}" cy="${y - 34}" rx="16" ry="6" fill="#c08552"/>
+      <path d="M${x + 12} ${y - 12} h32 M${x + 12} ${y - 24} h32" stroke="#6f4518" stroke-width="3"/>${top}`;
+  };
+}
+
 // ---- scene assembly ----
 
 function background(p, rng, uid) {
@@ -275,13 +371,19 @@ function background(p, rng, uid) {
     </linearGradient>
   </defs>
   <rect width="${VIEW_W}" height="${VIEW_H}" fill="url(#sky-${uid})"/>${stars}
+  <path d="M-20 380 L120 268 L230 348 L340 252 L470 356 L590 276 L700 350 L820 292 V440 H-20 Z" fill="${p.hill}" opacity=".38"/>
+  <path d="M340 252 l26 30 l-18 6 l-14 -12 l-16 12 l-10 -8Z M120 268 l22 24 l-34 4Z M590 276 l20 22 l-32 4Z" fill="rgba(255,255,255,.75)"/>
+  <circle cx="${p.night ? 672 : 118}" cy="96" r="86" fill="${p.sun}" opacity=".18"/>
   <path d="M0 372 Q140 292 300 344 T620 330 T800 356 V440 H0 Z" fill="${p.hill}" opacity=".55"/>
   <path d="M0 404 Q200 336 420 384 T800 392 V452 H0 Z" fill="${p.hill}"/>
   <rect y="430" width="${VIEW_W}" height="52" fill="#e9cba7"/>
   <rect y="430" width="${VIEW_W}" height="8" fill="#d9b382"/>
   ${Array.from({ length: 16 }, (_, i) => `<line x1="${i * 52 + 8}" y1="440" x2="${i * 52 + 8}" y2="480" stroke="rgba(127,85,57,.35)" stroke-width="3"/>`).join('')}
   <rect y="482" width="${VIEW_W}" height="118" fill="url(#sea-${uid})"/>
-  <rect y="482" width="${VIEW_W}" height="6" fill="rgba(255,255,255,.65)"/>${waves}${bunting}`;
+  <rect y="482" width="${VIEW_W}" height="6" fill="rgba(255,255,255,.65)"/>
+  ${Array.from({length:9},(_,i)=>`<rect x="${60+i*86}" y="${500+(i%3)*26}" width="${34+(i%4)*10}" height="5" rx="2.5" fill="rgba(255,255,255,.45)"/>`).join('')}
+  ${Array.from({length:7},(_,i)=>`<rect x="${36+i*118}" y="474" width="13" height="44" rx="5" fill="#7f5539"/><rect x="${33+i*118}" y="470" width="19" height="9" rx="4" fill="#9c6644"/>`).join('')}
+  <path d="M0 600 V566 Q200 548 400 562 T800 556 V600Z" fill="rgba(0,0,0,.14)"/>${waves}${bunting}`;
 }
 
 /**
@@ -322,6 +424,14 @@ export function buildLevel(index) {
   add('cat', 'the harbor cat', 318, 452, 46, cat(318, 478));
   add('boat-a', 'a sailboat', 212, 516, 72, boat(212, 528, 1, index));
   add('boat-b', 'a sailboat', 566, 540, 64, boat(566, 550, 0.82, index + 1));
+
+  add('stall', 'the market stall', flip ? 640 : 150, 392, 58, stall(flip ? 640 : 150, 478, index));
+  add('fisher', 'the fisher', flip ? 470 : 430, 420, 54, fisher(flip ? 470 : 430, 482));
+  add('dog', 'the harbor dog', flip ? 300 : 500, 452, 46, dog(flip ? 300 : 500, 482));
+  add('buoy', 'the buoy', 392, 552, 46, buoy(392, 556));
+  add('farboat', 'the distant sailboat', flip ? 120 : 676, 500, 46, farBoat(flip ? 120 : 676, 506, 0.8));
+  add('gull', 'the seagull', flip ? 560 : 252, 452, 42, gull(flip ? 560 : 252, 458));
+  add('crates', 'the crates and barrel', flip ? 96 : 700, 448, 52, crates(flip ? 96 : 700, 482));
 
   // Choose this level's differences: shuffled, but kept spread out so no two
   // targets sit on top of each other.

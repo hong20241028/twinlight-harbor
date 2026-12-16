@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Twinlight Harbor — Spot the Difference</title>
-<meta name="description" content="A cozy original spot-the-difference game: ten twin harbor scenes, hand-drawn in SVG, playable offline.">
+<meta name="description" content="A cozy original spot-the-difference game: twelve twin harbor scenes, hand-drawn in SVG, playable offline.">
 <link rel="stylesheet" href="./src/style.css">
 </head>
 <body>
@@ -22,7 +22,7 @@
       </div>
     </div>
     <div class="hud" role="group" aria-label="Game status">
-      <div class="hud-box"><span class="hud-label">Level</span><strong id="hud-level">1 / 10</strong></div>
+      <div class="hud-box"><span class="hud-label">Level</span><strong id="hud-level">1 / 12</strong></div>
       <div class="hud-box remain"><span class="hud-label">Remaining</span><strong id="hud-remain">5</strong></div>
       <div class="hud-box"><span class="hud-label">Score</span><strong id="hud-score">0</strong></div>
       <div class="hud-box"><span class="hud-label">Time</span><strong id="hud-time">0:00</strong></div>
@@ -38,7 +38,7 @@
   <div id="level-strip">
     <div id="level-name">Level 1 · Dawn Pier</div>
     <div id="progress" aria-label="Level progress"></div>
-    <div id="found-pips" aria-label="Differences found"></div>
+    <div id="combo-wrap"><span>COMBO</span><div id="combo-bar"><div id="combo-fill"></div></div><span id="combo-label"></span></div><span id="best"></span><div id="found-pips" aria-label="Differences found"></div>
   </div>
 
   <main id="stage">

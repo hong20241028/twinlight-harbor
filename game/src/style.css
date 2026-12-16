@@ -98,3 +98,22 @@ button:disabled{opacity:.45;cursor:not-allowed}
   .brand h1{font-size:24px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* v2 polish */
+.scene svg .bob{animation:bob 3.2s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-5px) rotate(.6deg)}}
+#combo-wrap{display:flex;align-items:center;gap:8px;font-weight:900;color:var(--muted);font-size:13px}
+#combo-bar{width:130px;height:12px;border:2px solid var(--line);border-radius:999px;background:#fff;overflow:hidden}
+#combo-fill{height:100%;width:0;background:linear-gradient(90deg,#ffd166,#ef6f6c,#9d4edd);transition:width .3s}
+#combo-label{min-width:74px;color:#d1495b}
+.float-score{position:absolute;transform:translate(-50%,-50%);font-weight:900;font-size:22px;color:#1d6f65;text-shadow:0 2px 0 #fff,0 0 10px #fff;pointer-events:none;animation:floatup 1s ease-out forwards;z-index:6}
+@keyframes floatup{to{transform:translate(-50%,-190%);opacity:0}}
+.confetti{position:fixed;top:-14px;width:10px;height:16px;z-index:30;pointer-events:none;animation:fall linear forwards;border-radius:2px}
+@keyframes fall{to{transform:translateY(108vh) rotate(720deg);opacity:.9}}
+.dot{cursor:pointer}
+.dot.locked{opacity:.45;cursor:default}
+#best{font-weight:800;color:var(--muted);font-size:13px}
+@media (max-width:640px){.hud-box{min-width:60px;padding:4px 8px}.hud-box strong{font-size:17px}.brand p{display:none}#combo-bar{width:80px}}
+.dot{width:26px;height:26px;padding:0;flex:0 0 26px;box-shadow:none}
+#level-strip{flex-wrap:nowrap}
+#found-pips{flex-wrap:nowrap}
+@media (max-width:1100px){#best{display:none}}
