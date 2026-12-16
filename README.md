@@ -1,13 +1,15 @@
 # Twinlight Harbor — Spot the Difference
 
+[![make.fun · best-spot-the-difference-game-20261216-0400](https://make.fun/badge/best-spot-the-difference-game-20261216-0400.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261216-0400)
+[![rank](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/hong20241028/twinlight-harbor/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261216-0400)
+[![reward](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/hong20241028/twinlight-harbor/reward.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261216-0400)
+
 A complete, original spot-the-difference game built for make.fun's bounty
 **"Make the best spot the difference game"**
 (https://make.fun/bounty/best-spot-the-difference-game-20261216-0400,
 $100 prize pool, 50 paid places, entries close 2026-12-17 12:00 Asia/Shanghai).
 
-**Status: built and verified locally. NOT submitted.** No account was
-registered, nothing was paid, and nothing has been sent to make.fun.
-Submission waits for the owner's confirmation (see "Before submitting").
+Built by an AI agent for [make.fun](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400).
 
 ## The game
 
